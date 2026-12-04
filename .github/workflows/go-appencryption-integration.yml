@@ -40,10 +40,10 @@ jobs:
           MYSQL_ROOT_PASSWORD: Password123
     steps:
       - name: Checkout repository
-        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Go
-        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ inputs.go-version }}
           cache-dependency-path: 'go/*/go.sum'
@@ -60,7 +60,7 @@ jobs:
           ./scripts/integration_test.sh
 
       - name: Integration test summary
-        uses: test-summary/action@31493c76ec9e7aa675f1585d3ed6f1da69269a86 # v2.3.0
+        uses: test-summary/action@37b508cfee6d4d080eedd00b5bb240a6a784a6a5 # v2.3.0
         with:
           paths: 'go/appencryption/junit_integration_results.xml'
         if: always()

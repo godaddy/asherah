@@ -50,10 +50,10 @@ jobs:
     needs: init-defaults
     steps:
       - name: Checkout repository
-        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Go
-        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ needs.init-defaults.outputs.go-version }}
           cache-dependency-path: 'go/*/go.sum'
@@ -74,10 +74,10 @@ jobs:
     needs: [build, init-defaults]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Go
-        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ needs.init-defaults.outputs.go-version }}
           cache-dependency-path: 'go/*/go.sum'
@@ -89,9 +89,9 @@ jobs:
           go install gotest.tools/gotestsum@latest
 
       - name: Run linters
-        uses: golangci/golangci-lint-action@9fae48acfc02a90574d7c304a1758ef9895495fa # v7.0.1
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: 'v2.9.0'
+          version: 'v2.14.0'
           skip-cache: true
           working-directory: 'go/securememory'
 
@@ -103,7 +103,7 @@ jobs:
           ./scripts/test.sh
 
       - name: Unit test summary
-        uses: test-summary/action@31493c76ec9e7aa675f1585d3ed6f1da69269a86 # v2.3.0
+        uses: test-summary/action@37b508cfee6d4d080eedd00b5bb240a6a784a6a5 # v2.3.0
         with:
           paths: 'go/securememory/junit_results.xml'
         if: always()
