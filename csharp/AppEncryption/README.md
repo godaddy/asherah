@@ -30,7 +30,9 @@ You can get the latest releases from NuGet.
 </ItemGroup>
 ```
 
-Our libraries include assets for .NET Standard 2.0, .NET 10, and .NET 11. Applications targeting .NET 8 or .NET 9 can select the .NET Standard 2.0 asset, but the 11.0 dependencies warn that those frameworks are unsupported and untested; builds that treat warnings as errors may fail.
+The upcoming AppEncryption release will include assets for .NET Standard 2.0, .NET 10, and .NET 11. Applications targeting .NET 8 or .NET 9 can select the .NET Standard 2.0 asset, but the 11.0 dependencies warn that those frameworks are unsupported and untested; builds that treat warnings as errors may fail.
+
+The upcoming release will raise the minimum versions of `AWSSDK.DynamoDBv2` from 4.0.15 to 4.1.0 and `AWSSDK.KeyManagementService` from 4.0.9.1 to 4.1.0 for both AppEncryption packages. Applications that directly reference older versions may encounter a NuGet package downgrade error (`NU1605`). Custom implementations of `IAmazonKeyManagementService`, including test doubles, may need to implement `DecapsulateAsync`, `EncapsulateAsync`, and `GetKeyLastUsageAsync` when built against the updated AWS SDK.
 
 ## Quick Start
 
