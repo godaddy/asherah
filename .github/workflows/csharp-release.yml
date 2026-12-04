@@ -2,6 +2,9 @@ name: '[C#] Release'
 
 on:
   workflow_call:
+    secrets:
+      NUGET_TRUSTED_PUBLISHING_USER:
+        required: true
     inputs:
       artifact-name:
         description: Name of the build artifact containing package outputs
