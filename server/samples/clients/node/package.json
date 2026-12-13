@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "7.11.0",
-    "eslint": "8.33.0",
+    "eslint": "10.16.0",
     "eslint-config-godaddy": "7.0.2"
   },
   "author": "Asherah Developers",
